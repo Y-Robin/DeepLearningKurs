@@ -50,6 +50,8 @@ Der Kurs verbindet Theorie und Praxis. Teilnehmende lernen, Deep Learning innerh
 | TensorBoard | Analyse und Monitoring des Trainingsprozesses |
 | PyTorch | Tensoren, Autograd, explizite Trainingsloops und CNNs mit einfacher CPU/GPU-Steuerung |
 | Torchvision | Bilddaten, Bildtransformationen und vortrainierte Vision-Modelle |
+| Gymnasium | Standardisierte Reinforcement-Learning-Umgebungen für Tag 16 |
+| pygame-ce | Darstellung und Tastatursteuerung des Pong-Spiels in der Tag-16-Übung |
 | Hugging Face Transformers/Datasets | Transformer-Modelle, LLMs und Datensätze |
 
 ## Setup
@@ -205,6 +207,31 @@ Tag 10 führt in lokale Bildgenerierung ein. Der Block trennt bewusst das kleine
 - `notebooks/Day_10/02_tag_10_diffusion_unet_embeddings_lokal.ipynb`: erklärt den Diffusionsprozess, die U-Net-Rolle und Text-Embeddings und erzeugt anschließend lokal ein Bild mit Stable Diffusion 1.5. Das Modell wird einmalig in einen lokalen Ordner geladen und kann danach offline verwendet werden.
 - `notebooks/Day_10/03_tag_10_openai_api_bildgenerierung.ipynb`: erzeugt ein Bild über die OpenAI Images API. Der API-Schlüssel bleibt außerhalb des Notebooks in der lokalen Datei `.env` im Projektwurzelordner.
 - `notebooks/Day_10/Übungen/01_tag_10_uebung_prompt_experiment.ipynb`: strukturiertes Prompt-Experiment mit kontrollierten Variationen, lokaler oder API-basierter Bilderzeugung und nachvollziehbarer Qualitätsbewertung.
+
+## Tag-16-Notebooks
+
+Tag 16 vertieft Deep Reinforcement Learning mit einer klassischen
+Pendel-Halteaufgabe, einem eigenen Spiel und einer abschließenden
+Pixel-Agenten-Übung:
+
+- `notebooks/Day_16/01_tag_16_cartpole_dqn_reinforce.ipynb`: trainiert Gymnasiums klassische Pendel-Halteaufgabe `CartPole-v1` mit DQN und einfachem REINFORCE mit nur einem Policy-Netz, vergleicht die Haltezeit und speichert/lädt beide Modelle.
+- `notebooks/Day_16/02_tag_16_snake_vektor_agent.ipynb`: verwendet das eigene Snake-Spiel mit manueller Notebook-Steuerung und trainiert einen DQN ausschließlich auf Apfel-, Hindernis- und Richtungsmerkmalen.
+- `notebooks/Day_16/Übungen/01_tag_16_uebung_pong_pixel_agent.ipynb`: Aufgabenstellung für ein fest vorgegebenes Pong-Spiel mit Bildinput, Player-gegen-Bot- und Bot-gegen-Bot-Modus sowie einem frei gestaltbaren PyTorch-Agenten.
+
+Die Installation und alle zugehörigen Python-Dateien sind in
+`notebooks/Day_16/README.md` beschrieben.
+
+## Tag-17-Notebooks
+
+Tag 17 ergänzt neuronale Punktvorhersagen um eine Einschätzung ihrer
+Verlässlichkeit:
+
+- `notebooks/Day_17/01_tag_17_bayessches_neuronales_netz_regression.ipynb`: Belastung eines Bauteils von 1 bis 10 kN und Verformung als Regressionsoutput. Die NLL ist überall konstant; zwischen 6 und 7 kN liegen nur wenige, aber vorhandene Versuche. Das breite lokale Unsicherheitsband entsteht ausschließlich durch 250 neu gezogene Gewichtssätze.
+- `notebooks/Day_17/02_tag_17_klassifikation_kalibrierung_mc_dropout.ipynb`: kalibriert einen Ziffernklassifikator mit Temperature Scaling, untersucht saubere und gestörte Eingaben und leitet aus der Unsicherheit eine manuelle Prüfregel ab.
+- `notebooks/Day_17/Übungen/01_tag_17_uebung_unsicherheitsmodell_transfer.ipynb`: überträgt den vollständigen Workflow auf reale Weinlabor-Daten und bewertet ihn über mehrere Seeds.
+
+Die didaktische Reihenfolge, Laufzeithinweise und die Abgrenzung der
+Unsicherheitsbegriffe sind in `notebooks/Day_17/README.md` beschrieben.
 
 Eine RTX 3080 mit 10 GB VRAM reicht für die Beispiele: Das GAN ist klein; Stable Diffusion 1.5 läuft mit `float16`, Batch-Größe 1 und 512×512 Pixeln. Für deutlich größere Bilder oder das vollständige Fine-Tuning eines Diffusionsmodells reicht der Speicher in der Regel nicht aus; dafür sind LoRA-Fine-Tuning, kleinere Auflösungen oder CPU-Offload die passenden nächsten Schritte.
 
