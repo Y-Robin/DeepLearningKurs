@@ -148,6 +148,49 @@ Alternativ kann das Notebook direkt in Google Colab geöffnet werden:
 
 [![Setup-Test in Colab öffnen](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Y-Robin/DeepLearningKurs/blob/main/notebooks/00_setup_test.ipynb)
 
+## Google Colab mit Google Drive verwenden
+
+Jedes Kursnotebook beginnt mit einem Colab-Link und einer vorbereiteten Setup-Zelle. Damit relative Pfade zu Datensätzen, Hilfsdateien und gespeicherten Modellen funktionieren, laden Sie das vollständige Repository als Ordner `DeepLearningKurs` nach **Google Drive > Meine Ablage** hoch. Führen Sie anschließend am Anfang des geöffneten Notebooks die Setup-Zelle aus.
+
+Das verwendete Snippet lautet:
+
+```python
+from pathlib import Path
+import os
+
+DRIVE_FOLDER = "DeepLearningKurs"  # bei einem anderen Ordnernamen anpassen
+
+try:
+    from google.colab import drive
+except ImportError:
+    drive = None
+
+if drive is not None:
+    drive.mount("/content/drive")
+    repository_root = Path("/content/drive/MyDrive") / DRIVE_FOLDER
+else:
+    repository_root = next(
+        (
+            folder
+            for folder in (Path.cwd(), *Path.cwd().parents)
+            if (folder / "requirements.txt").is_file()
+            and (folder / "notebooks").is_dir()
+        ),
+        None,
+    )
+
+if repository_root is None or not repository_root.is_dir():
+    raise FileNotFoundError(
+        "Kurs-Repository nicht gefunden. Ordner nach 'Meine Ablage' hochladen "
+        "oder DRIVE_FOLDER anpassen."
+    )
+
+os.chdir(repository_root)
+print("Kurs-Repository eingebunden; relative Pfade sind einsatzbereit.")
+```
+
+Die Zelle gibt keinen absoluten lokalen Pfad aus. So gelangen keine benutzerspezifischen Verzeichnisse in Screenshots oder gespeicherte Notebook-Ausgaben.
+
 
 ## Tag-1-2-Notebooks
 
