@@ -333,6 +333,7 @@ Die CUDA-12.6-Wheels bringen die benötigte CUDA-Laufzeit mit; entscheidend ist 
 │   │   ├── 16_tag_3_5_eigene_metriken_aktivierungen_losses.ipynb
 │   │   ├── 17_tag_3_5_tabular_pipeline_preprocessing_tfrecords.ipynb
 │   │   ├── 18_tag_3_5_dateien_streamen_tfdata.ipynb
+│   │   ├── 19_tag_3_5_optimizer.ipynb
 │   │   └── Übungen/
 │   │       ├── 01_tag_3_5_uebung_tensorflow_basics_ohne_training.ipynb
 │   │       ├── 02_tag_3_5_uebung_daten_preprocessing_dos_donts.ipynb

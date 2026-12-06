@@ -22,6 +22,7 @@ Die PDF ist als `Day 3` benannt, diese Beispiele sind aber für den zweiten Kurs
 | 16 | `16_tag_3_5_eigene_metriken_aktivierungen_losses.ipynb` | Eigene Aktivierungsfunktion, eigene Loss-Funktion, eigene Keras-Metrik und Serialisierung |
 | 17 | `17_tag_3_5_tabular_pipeline_preprocessing_tfrecords.ipynb` | Vollständige Tabular-Pipeline mit Imputation, Normalisierung, Encoding und TFRecords |
 | 18 | `18_tag_3_5_dateien_streamen_tfdata.ipynb` | Einzelne Dateien mit `tf.data` streamen, statt alles direkt in den RAM zu laden |
+| 19 | `19_tag_3_5_optimizer.ipynb` | Gradient Descent, Momentum, RMSprop und Adam mit internen Zuständen und interaktiven Pfaden verstehen |
 
 ## Übungen
 
