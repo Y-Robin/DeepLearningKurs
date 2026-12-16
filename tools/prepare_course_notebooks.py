@@ -16,6 +16,8 @@ from urllib.parse import quote
 REPOSITORY = "Y-Robin/DeepLearningKurs"
 ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOK_ROOT = ROOT / "notebooks"
+COLAB_SETUP_NOTEBOOK = NOTEBOOK_ROOT / "00_colab_setup.ipynb"
+COLAB_SETUP_URL = f"https://colab.research.google.com/github/{REPOSITORY}/blob/main/notebooks/00_colab_setup.ipynb"
 SETUP_TAG = "course-repository-setup"
 COMMENT_MARKER = "# Ziel:"
 COMMENT_STEPS_MARKER = "# Schritte in dieser Zelle:"
@@ -34,9 +36,9 @@ LOCAL_PATH = re.compile(
 )
 
 
-SETUP_MARKDOWN = """### Kurs-Repository verfügbar machen
+SETUP_MARKDOWN = f"""### Kurs-Repository verfügbar machen
 
-Die nächste Zelle stellt in Google Colab die Verbindung zu Google Drive her und wechselt in den Ordner des Kurs-Repositorys. Laden Sie das vollständige Repository vorher als Ordner `DeepLearningKurs` nach **Meine Ablage** hoch. Wenn Sie einen anderen Ordnernamen verwenden, passen Sie `DRIVE_FOLDER` an. In einer lokalen Jupyter-Umgebung wird der Repository-Ordner automatisch gesucht.
+Wenn der Kursordner in Google Drive noch fehlt, führen Sie einmal das [Colab-Setup]({COLAB_SETUP_URL}) aus. Die nächste Zelle bindet Google Drive ein und wechselt in den Kursordner `DeepLearningKurs` unter **Meine Ablage**. Falls Ihr Kursordner anders heißt, passen Sie `DRIVE_FOLDER` an. In einer lokalen Jupyter-Umgebung wird der Kursordner automatisch gesucht.
 """
 
 SETUP_CODE = """# Ziel: Das vollständige Kurs-Repository für Daten, Modelle und Hilfsdateien verfügbar machen.
@@ -70,8 +72,9 @@ else:
 
 if repository_root is None or not repository_root.is_dir():
     raise FileNotFoundError(
-        "Das Kurs-Repository wurde nicht gefunden. Laden Sie den vollständigen Ordner "
-        "'DeepLearningKurs' nach 'Meine Ablage' hoch oder passen Sie DRIVE_FOLDER an."
+        "Das Kurs-Repository wurde nicht gefunden. Führen Sie in Colab zuerst "
+        "das Colab-Setup aus oder passen Sie DRIVE_FOLDER an. Starten Sie Jupyter "
+        "bei lokaler Nutzung im Kursordner."
     )
 
 # Relative Pfade funktionieren ab hier in allen Kursnotebooks identisch.
@@ -385,7 +388,8 @@ def process_notebook(path: Path) -> tuple[int, int, int]:
     first_text = source_text(cells[0]).strip()
     set_source(cells[0], f"{colab_badge(path)}\n\n{first_text}".rstrip())
 
-    ensure_setup_cells(cells)
+    if path != COLAB_SETUP_NOTEBOOK:
+        ensure_setup_cells(cells)
     comments_added = sum(add_explanatory_comments(cells, index) for index in range(len(cells)))
 
     # Gespeicherte Resultate können lokale Pfade, Hardware-Namen oder veraltete

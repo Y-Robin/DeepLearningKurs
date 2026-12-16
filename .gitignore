@@ -241,12 +241,8 @@ logs/
 logs/fit/
 *.nbconvert.ipynb
 
-# Local notebook model artifacts
-notebooks/Day_3_5/saved_models/
-notebooks/Day_3_5/saved_models/**
-
 # Local notebook generated data artifacts
-# These rules apply at any nesting depth, including all future day folders.
+# These rules apply at any nesting depth, including all notebook topic folders.
 **/data_cache/
 **/generated_data/
 **/generated_images/
@@ -256,18 +252,3 @@ notebooks/Day_3_5/saved_models/**
 # Exercise solutions stay local and are never published with the course material.
 **/loesungen/
 **/lösungen/
-
-notebooks/Day_3_5/generated_data/
-notebooks/Day_3_5/generated_data/**
-notebooks/Day_6_8/generated_images/
-notebooks/Day_6_8/generated_images/**
-notebooks/Day_6_8/datasets/
-notebooks/Day_6_8/datasets/**
-notebooks/Day_6_8/saved_models/
-notebooks/Day_6_8/saved_models/**
-notebooks/Day_9/datasets/
-notebooks/Day_9/datasets/**
-notebooks/Day_10/generated_images/
-notebooks/Day_10/generated_images/**
-notebooks/Day_10/saved_models/
-notebooks/Day_10/saved_models/**
