@@ -2,6 +2,8 @@
 
 Neuron, MLP, Keras, PyTorch, Optimierer, Regularisierung und Custom Training Loops.
 
+Notebooks mit dem Abschnitt **Keras-Backend wählen** starten mit TensorFlow. Setzen Sie `os.environ["KERAS_BACKEND"]` dort auf `"torch"`, starten Sie den Kernel neu und führen Sie alle Zellen von oben aus, um dieselbe Keras-API mit PyTorch zu verwenden. Die [Übung zum Backend-Wechsel](%C3%9Cbungen/04_keras_backend_wechsel.ipynb) führt beide Läufe am selben MLP vor.
+
 | Nr. | Notebook | Fokus |
 | --- | --- | --- |
 | 01 | [01_neuron_scratch_klassifikation.ipynb](01_neuron_scratch_klassifikation.ipynb) | Ein einzelnes Neuron von Hand bauen, manuell tunen und per Gradientenabstieg trainieren |
@@ -32,6 +34,7 @@ Neuron, MLP, Keras, PyTorch, Optimierer, Regularisierung und Custom Training Loo
 | 01 | [01_tensorflow_basics_ohne_training.ipynb](%C3%9Cbungen/01_tensorflow_basics_ohne_training.ipynb) | TensorFlow-Basics, Tensorformen, Forward Pass, Loss und Gradienten ohne `model.fit` |
 | 02 | [02_fashion_mnist_modellwahl.ipynb](%C3%9Cbungen/02_fashion_mnist_modellwahl.ipynb) | Datensatz untersuchen, Baseline bauen, mehrere Keras-Modelle vergleichen und ein finales Modell auswählen |
 | 03 | [03_online_titanic_custom_keras.ipynb](%C3%9Cbungen/03_online_titanic_custom_keras.ipynb) | Freies Online-Dataset im Kaggle-Einsteigerstil, Tabular-Preprocessing und eigene Keras-Bausteine |
+| 04 | [04_keras_backend_wechsel.ipynb](%C3%9Cbungen/04_keras_backend_wechsel.ipynb) | Ein MLP mit TensorFlow und PyTorch als Keras-Backends trainieren und die Testwerte vergleichen |
 
 TFRecords, Datenaufbereitung und Streaming stehen im Set [Datenpipelines](../03_datenpipelines/README.md).
 

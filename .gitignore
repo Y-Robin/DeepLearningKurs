@@ -252,3 +252,7 @@ logs/fit/
 # Exercise solutions stay local and are never published with the course material.
 **/loesungen/
 **/lösungen/
+
+# Local course cheatsheets
+/output/Deep-Learning-Cheatsheet*.md
+/output/pdf/Deep-Learning-Cheatsheet*.pdf

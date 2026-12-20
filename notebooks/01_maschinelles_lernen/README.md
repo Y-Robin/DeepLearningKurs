@@ -2,6 +2,8 @@
 
 Datenanalyse, Regression, Klassifikation, Validierung und Clustering.
 
+Die Beispiele verwenden die vertrauten scikit-learn-Bausteine für Vorverarbeitung, Modelltraining, Datensplits und Metriken. Die grafisch einstellbaren Vergleichsmodelle veranschaulichen die zugrunde liegenden Konzepte.
+
 | Nr. | Notebook | Folienbezug |
 | --- | --- | --- |
 | 01 | [01_daten_samples_ausreisser_korrelation.ipynb](01_daten_samples_ausreisser_korrelation.ipynb) | Eingangsdaten, Samples, Ausreißer, Korrelation, Klassifikationsdaten |

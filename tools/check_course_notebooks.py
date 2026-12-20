@@ -28,7 +28,10 @@ def source_text(cell: dict) -> str:
 
 def main() -> int:
     errors: list[str] = []
-    notebooks = sorted(NOTEBOOK_ROOT.rglob("*.ipynb"))
+    notebooks = sorted(
+        path for path in NOTEBOOK_ROOT.rglob("*.ipynb")
+        if not {"loesungen", "lösungen", ".ipynb_checkpoints"}.intersection(path.relative_to(NOTEBOOK_ROOT).parts)
+    )
 
     for path in notebooks:
         relative = path.relative_to(ROOT)
@@ -70,15 +73,11 @@ def main() -> int:
                 errors.append(f"{relative}, Zelle {index}: lokaler Benutzerpfad gefunden")
 
             for output in cell.get("outputs", []):
-                rendered = json.dumps(output, ensure_ascii=False)
+                rendered = json.dumps(output, ensure_ascii=False).replace("\\\\", "\\")
                 if LOCAL_PATH.search(rendered.replace("/content/drive/MyDrive", "")):
                     errors.append(f"{relative}, Zelle {index}: lokaler Pfad in gespeicherter Ausgabe")
-
-            if cell.get("cell_type") == "code":
-                if cell.get("outputs"):
-                    errors.append(f"{relative}, Zelle {index}: gespeicherte Ausgabe nicht bereinigt")
-                if cell.get("execution_count") is not None:
-                    errors.append(f"{relative}, Zelle {index}: Execution-Count nicht bereinigt")
+                if output.get("output_type") == "error":
+                    errors.append(f"{relative}, Zelle {index}: gespeicherte Fehlerausgabe")
 
     if errors:
         print("Notebook-Prüfung fehlgeschlagen:")

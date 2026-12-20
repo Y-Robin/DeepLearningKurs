@@ -371,7 +371,7 @@ def ensure_setup_cells(cells: list[dict]) -> None:
     ]
 
 
-def process_notebook(path: Path) -> tuple[int, int, int]:
+def process_notebook(path: Path) -> tuple[int, int]:
     notebook = json.loads(path.read_text(encoding="utf-8"))
     cells = notebook.setdefault("cells", [])
 
@@ -392,17 +392,6 @@ def process_notebook(path: Path) -> tuple[int, int, int]:
         ensure_setup_cells(cells)
     comments_added = sum(add_explanatory_comments(cells, index) for index in range(len(cells)))
 
-    # Gespeicherte Resultate können lokale Pfade, Hardware-Namen oder veraltete
-    # Messwerte enthalten. Die ausführbaren Plot- und Auswertungszellen bleiben erhalten.
-    outputs_removed = 0
-    for cell in cells:
-        if cell.get("cell_type") != "code":
-            continue
-        outputs_removed += len(cell.get("outputs", []))
-        cell["outputs"] = []
-        cell["execution_count"] = None
-    notebook.get("metadata", {}).pop("widgets", None)
-
     notebook.setdefault("metadata", {}).setdefault("colab", {})["include_colab_link"] = True
     notebook["nbformat"] = 4
     notebook["nbformat_minor"] = max(int(notebook.get("nbformat_minor", 0)), 5)
@@ -415,23 +404,20 @@ def process_notebook(path: Path) -> tuple[int, int, int]:
         json.dumps(notebook, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
-    return len(cells), comments_added, outputs_removed
+    return len(cells), comments_added
 
 
 def main() -> None:
     notebooks = sorted(NOTEBOOK_ROOT.rglob("*.ipynb"))
     total_cells = 0
     total_comments = 0
-    total_outputs = 0
     for path in notebooks:
-        cells, comments, outputs = process_notebook(path)
+        cells, comments = process_notebook(path)
         total_cells += cells
         total_comments += comments
-        total_outputs += outputs
     print(
         f"{len(notebooks)} Notebooks vereinheitlicht; "
         f"{total_comments} Codezellen mit Erklärungsblöcken aktualisiert "
-        f"und {total_outputs} gespeicherte Ausgaben entfernt "
         f"({total_cells} Zellen insgesamt)."
     )
 

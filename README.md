@@ -10,6 +10,8 @@ Die [Übersicht der Notebook-Themensets](notebooks/README.md) führt zu den Beis
 
 Die [Theorieübungen zu den 17 Kurstagen](notebooks/README.md#theorieübungen-zu-den-17-kurstagen) ergänzen die Übungsnotebooks.
 
+Die ausführbaren Beispiele der ersten Kurswoche enthalten gespeicherte Beispielausgaben mit Tabellen und Diagrammen. Die Ergebnisse können direkt gelesen werden. Führen Sie die Zellen erneut aus, um Modelle zu trainieren, Einstellungen zu ändern und interaktive Regler zu verwenden.
+
 ## Kursziel
 
 Der Kurs verbindet Theorie und Praxis. Teilnehmende lernen, Deep Learning innerhalb der Künstlichen Intelligenz und des Maschinellen Lernens einzuordnen, neuronale Netze zu verstehen, eigene Modelle zu implementieren und aktuelle Anwendungen wie Transformer, Large Language Models, Retrieval Augmented Generation und KI-Agenten einzuordnen.
@@ -52,7 +54,8 @@ Der Kurs verbindet Theorie und Praxis. Teilnehmende lernen, Deep Learning innerh
 | scikit-image | Paketlokale Beispielbilder und Bildtransformationen ohne externe Datensatzdownloads |
 | SciPy | Wissenschaftliche Verfahren und Optimierung |
 | scikit-learn | Datensplits, Metriken und klassische ML-Hilfsfunktionen |
-| TensorFlow/Keras | Definition, Training und Evaluation neuronaler Netze |
+| Keras 3 | Definition, Training und Evaluation neuronaler Netze mit TensorFlow oder PyTorch als Backend |
+| TensorFlow | Tensoren, automatische Differenzierung, eigene Trainingsloops und Datenpipelines mit `tf.data` |
 | TensorBoard | Analyse und Monitoring des Trainingsprozesses |
 | PyTorch | Tensoren, Autograd, explizite Trainingsloops und CNNs mit einfacher CPU/GPU-Steuerung |
 | Torchvision | Bilddaten, Bildtransformationen und vortrainierte Vision-Modelle |
